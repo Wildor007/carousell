@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leistungs-Karussell</title>
+  <style>
+    body { font-family: sans-serif; margin: 0; padding: 0; background: #f9f9f9; }
+    .carousel { display: flex; overflow-x: auto; padding: 20px; gap: 20px; }
+    .carousel-item { flex: 0 0 auto; cursor: pointer; text-align: center; }
+    .carousel-item img { width: 120px; height: 120px; object-fit: cover; border-radius: 10px; }
+    .content-section { padding: 30px; background: #fff; margin: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .content-section img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 10px; }
+    .content-title { font-size: 24px; margin-top: 20px; }
+    .content-text { font-size: 16px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<div class="carousel" id="carousel">
+  <div class="carousel-item" data-index="0">
+    <img src="https://via.placeholder.com/120?text=Außen" alt="Außenreinigung" />
+    <div>Fenster außen</div>
+  </div>
+  <div class="carousel-item" data-index="1">
+    <img src="https://via.placeholder.com/120?text=Innen" alt="Innenreinigung" />
+    <div>Fenster innen</div>
+  </div>
+  <div class="carousel-item" data-index="2">
+    <img src="https://via.placeholder.com/120?text=Fassade" alt="Fassadenreinigung" />
+    <div>Fassade</div>
+  </div>
+</div>
+
+<div class="content-section" id="content">
+  <img id="content-image" src="https://via.placeholder.com/800x300?text=Außen" alt="Leistung">
+  <div class="content-title" id="content-title">Fensterreinigung Außen</div>
+  <div class="content-text" id="content-text">
+    Streifenfrei, professionell und sicher – auch in großer Höhe, mit modernen Techniken und umweltfreundlichen Reinigern.
+  </div>
+</div>
+
+<script>
+const contents = [
+  {
+    image: "https://via.placeholder.com/800x300?text=Außen",
+    title: "Fensterreinigung Außen",
+    text: "Streifenfrei, professionell und sicher – auch in großer Höhe, mit modernen Techniken und umweltfreundlichen Reinigern."
+  },
+  {
+    image: "https://via.placeholder.com/800x300?text=Innen",
+    title: "Fensterreinigung Innen",
+    text: "Für ein strahlendes Zuhause oder Büro: Schonend für Rahmen und Glas, ohne aggressive Chemikalien."
+  },
+  {
+    image: "https://via.placeholder.com/800x300?text=Fassade",
+    title: "Fassadenreinigung",
+    text: "Wir lassen Ihre Glasfassade wieder im Glanz erstrahlen – mit Spezialgeräten für große Höhe und Glasart."
+  }
+];
+
+document.querySelectorAll('.carousel-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const index = item.getAttribute('data-index');
+    const content = contents[index];
+    document.getElementById('content-image').src = content.image;
+    document.getElementById('content-title').textContent = content.title;
+    document.getElementById('content-text').textContent = content.text;
+  });
+});
+</script>
+
+</body>
+</html>
